@@ -4,7 +4,7 @@ MedTrack helps a family keep one timeline of a person's medications and the symp
 
 ![Medication timeline for the fictional Rosa demo](docs/timeline.png)
 
-Live app: https://med-tracker-psi-one.vercel.app/
+Live app: [https://medtrack-theta.vercel.app/](https://medtrack-theta.vercel.app/)
 
 If this browser already has saved entries, use **Reset demo** to load the fictional Rosa data.
 
