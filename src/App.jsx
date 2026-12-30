@@ -139,11 +139,14 @@ export default function App() {
     const done = () => {
       document.body.classList.remove('print-report')
       window.removeEventListener('afterprint', done)
+      window.dispatchEvent(new Event('resize'))
+      window.dispatchEvent(new Event('medtrack-print'))
     }
     window.addEventListener('afterprint', done)
     requestAnimationFrame(() => {
       window.dispatchEvent(new Event('resize'))
-      setTimeout(() => window.print(), 80)
+      window.dispatchEvent(new Event('medtrack-print'))
+      setTimeout(() => window.print(), 200)
     })
   }, [])
 

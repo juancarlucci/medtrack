@@ -337,7 +337,7 @@ export default function MedModal({ open, onClose, onSave, onDelete, initial, med
           </div>
         )}
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+        <div className="form-grid-2">
           <F label="Generic name">
             <input
               style={fi}
@@ -356,7 +356,7 @@ export default function MedModal({ open, onClose, onSave, onDelete, initial, med
           </F>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
+        <div className="form-grid-3">
           <F label="Dose" required error={errors.dose}>
             <input
               style={{ ...fi, borderColor: errors.dose ? 'var(--red)' : 'var(--b)' }}
@@ -384,7 +384,7 @@ export default function MedModal({ open, onClose, onSave, onDelete, initial, med
           </F>
         </div>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 10 }}>
+        <div className="form-grid-3">
           <F label="End date (if stopped)">
             <input style={fi} type="date" value={form.endDate} onChange={e => set('endDate', e.target.value)} />
           </F>

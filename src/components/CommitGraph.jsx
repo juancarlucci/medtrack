@@ -65,12 +65,12 @@ function rowIndexAtY(my, rowTops, rowHeights) {
 }
 
 function labelWidth(viewW) {
-  if (viewW < 400) return 108
+  if (viewW < 400) return 132
   if (viewW < 640) return 140
   return 200
 }
 
-function drawSeverityMarker(ctx, x, midY, severity, { diamond = false, yOffset = 0 } = {}) {
+function drawSeverityMarker(ctx, x, midY, severity, { diamond = false, yOffset = 0, hole = '#0b0d11' } = {}) {
   const y = midY + yOffset
   const col = SEVERITY_COLORS[severity] || '#6e7688'
   const letter = SEVERITY_LETTER[severity] || '?'
@@ -83,7 +83,7 @@ function drawSeverityMarker(ctx, x, midY, severity, { diamond = false, yOffset =
   ctx.lineTo(x, y - r - 9)
   ctx.stroke()
 
-  ctx.fillStyle = '#0b0d11'
+  ctx.fillStyle = hole
   ctx.strokeStyle = col
   ctx.lineWidth = 2
 
@@ -154,10 +154,10 @@ function buildSymPositions(symptoms, midY, xD, LW, W, extra = {}) {
   }))
 }
 
-function drawMedStartNode(ctx, x, midY, color) {
+function drawMedStartNode(ctx, x, midY, color, hole = '#0b0d11') {
   ctx.strokeStyle = color
   ctx.lineWidth = 2
-  ctx.fillStyle = '#0b0d11'
+  ctx.fillStyle = hole
   ctx.beginPath()
   ctx.arc(x, midY, NR, 0, Math.PI * 2)
   ctx.fill()
@@ -217,6 +217,11 @@ export default function CommitGraph({
 
     const forPrint =
       typeof document !== 'undefined' && document.body.classList.contains('print-report')
+    const hole = forPrint ? '#ffffff' : '#0b0d11'
+    const muted = forPrint ? '#333333' : '#d4dae4'
+    const grid = forPrint ? 'rgba(160,160,160,.9)' : 'rgba(42,48,60,.85)'
+    const rowLine = forPrint ? 'rgba(180,180,180,.95)' : 'rgba(26,32,44,.9)'
+    const todayInk = forPrint ? '#1d3b5a' : '#b8cce4'
     if (forPrint) {
       ctx.fillStyle = '#ffffff'
       ctx.fillRect(0, 0, W, canvasH)
@@ -252,7 +257,7 @@ export default function CommitGraph({
     months.forEach((mo, idx) => {
       const x = xD(mo)
       if (x < LW || x > W - 4) return
-      ctx.strokeStyle = 'rgba(42,48,60,.85)'
+      ctx.strokeStyle = grid
       ctx.lineWidth = 1
       ctx.setLineDash([4, 4])
       ctx.beginPath()
@@ -266,14 +271,14 @@ export default function CommitGraph({
         ctx.textAlign = 'center'
         if (tickPx > 72) {
           ctx.font = `10px 'IBM Plex Mono', monospace`
-          ctx.fillStyle = '#5c6375'
+          ctx.fillStyle = forPrint ? '#333333' : '#5c6375'
           ctx.fillText(`${monthStr} ${yearStr}`, x, canvasH - 12)
         } else {
           ctx.font = `10px 'IBM Plex Mono', monospace`
-          ctx.fillStyle = '#5c6375'
+          ctx.fillStyle = forPrint ? '#333333' : '#5c6375'
           ctx.fillText(monthStr, x, canvasH - 22)
           ctx.font = `8px 'IBM Plex Mono', monospace`
-          ctx.fillStyle = '#4a5268'
+          ctx.fillStyle = forPrint ? '#444444' : '#4a5268'
           ctx.fillText(yearStr, x, canvasH - 10)
         }
       }
@@ -288,7 +293,7 @@ export default function CommitGraph({
       ctx.lineTo(nowX, gridBottom)
       ctx.stroke()
       ctx.setLineDash([])
-      ctx.fillStyle = '#b8cce4'
+      ctx.fillStyle = todayInk
       ctx.font = '700 10px DM Sans, system-ui, sans-serif'
       ctx.textAlign = 'center'
       ctx.fillText('TODAY', nowX, TP - 15)
@@ -300,7 +305,7 @@ export default function CommitGraph({
       const sx = xD(med.startDate)
       const ex = med.endDate ? xD(med.endDate) : nowX
 
-      ctx.strokeStyle = med.color + 'bb'
+      ctx.strokeStyle = forPrint ? med.color : med.color + 'bb'
       ctx.lineWidth = 2
       ctx.setLineDash([])
       ctx.beginPath()
@@ -308,10 +313,10 @@ export default function CommitGraph({
       ctx.lineTo(Math.max(ex, sx + 2), midY)
       ctx.stroke()
 
-      drawMedStartNode(ctx, sx, midY, med.color)
+      drawMedStartNode(ctx, sx, midY, med.color, hole)
 
       if (med.endDate) {
-        ctx.fillStyle = '#1e232d'
+        ctx.fillStyle = forPrint ? '#f4f4f4' : '#1e232d'
         ctx.strokeStyle = med.color + 'aa'
         ctx.lineWidth = 1.5
         ctx.beginPath()
@@ -329,7 +334,7 @@ export default function CommitGraph({
         ctx.stroke()
       }
 
-      ctx.strokeStyle = 'rgba(26,32,44,.9)'
+      ctx.strokeStyle = rowLine
       ctx.lineWidth = 1
       ctx.beginPath()
       ctx.moveTo(0, rowBottom)
@@ -345,7 +350,7 @@ export default function CommitGraph({
         LW - 8,
         midY - 5,
       )
-      ctx.fillStyle = '#d4dae4'
+      ctx.fillStyle = muted
       ctx.font = `500 10px 'IBM Plex Mono', monospace`
       const sub = `${med.dose || ''} · ${med.times || ''}`
       ctx.fillText(sub.length > 28 ? sub.slice(0, 27) + '…' : sub, LW - 8, midY + 9)
@@ -369,7 +374,7 @@ export default function CommitGraph({
       ctx.stroke()
       ctx.setLineDash([])
 
-      ctx.strokeStyle = 'rgba(26,32,44,.9)'
+      ctx.strokeStyle = rowLine
       ctx.lineWidth = 1
       ctx.beginPath()
       ctx.moveTo(0, rowBottom)
@@ -380,18 +385,22 @@ export default function CommitGraph({
       ctx.font = '500 12px DM Sans, system-ui, sans-serif'
       ctx.textAlign = 'right'
       ctx.fillText('General symptoms', LW - 8, midY - 5)
-      ctx.fillStyle = '#d4dae4'
+      ctx.fillStyle = muted
       ctx.font = `500 10px 'IBM Plex Mono', monospace`
       const sub =
-        unlinked.length === 1
-          ? 'Not linked to a medication'
-          : `${unlinked.length} events · unlinked`
+        width < 400
+          ? unlinked.length === 1
+            ? 'Unlinked'
+            : `${unlinked.length} unlinked`
+          : unlinked.length === 1
+            ? 'Not linked to a medication'
+            : `${unlinked.length} events · unlinked`
       ctx.fillText(sub, LW - 8, midY + 9)
 
       const unlinkedPositions = buildSymPositions(unlinked, midY, xD, LW, W, { unlinked: true })
       unlinkedPositions.forEach(({ s, x, y }) => {
         const yOff = y - midY
-        drawSeverityMarker(ctx, x, midY, s.severity, { diamond: true, yOffset: yOff })
+        drawSeverityMarker(ctx, x, midY, s.severity, { diamond: true, yOffset: yOff, hole })
         if (s.id === highlightedSymptomId) drawMarkerHighlight(ctx, x, y, s.severity, { diamond: true })
       })
       symPositions.push(...unlinkedPositions)
@@ -403,7 +412,7 @@ export default function CommitGraph({
       const positions = buildSymPositions(rowSyms, midY, xD, LW, W, { m })
       positions.forEach(({ s, x, y }) => {
         const yOff = y - midY
-        drawSeverityMarker(ctx, x, midY, s.severity, { yOffset: yOff })
+        drawSeverityMarker(ctx, x, midY, s.severity, { yOffset: yOff, hole })
         if (s.id === highlightedSymptomId) drawMarkerHighlight(ctx, x, y, s.severity)
       })
       symPositions.push(...positions)
@@ -437,6 +446,12 @@ export default function CommitGraph({
 
   useEffect(() => {
     draw()
+  }, [draw])
+
+  useEffect(() => {
+    const redraw = () => draw()
+    window.addEventListener('medtrack-print', redraw)
+    return () => window.removeEventListener('medtrack-print', redraw)
   }, [draw])
 
   const hitTest = useCallback((mx, my) => {
