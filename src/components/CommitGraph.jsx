@@ -9,7 +9,7 @@ import {
   SEVERITY_COLORS,
   UNCORRELATED_LANE,
 } from '../lib/graph.js'
-import { SEVERITY_LETTER } from '../lib/format.js'
+import { formatSeverity, SEVERITY_LETTER } from '../lib/format.js'
 
 const TP = 36
 const NR = 7
@@ -271,14 +271,14 @@ export default function CommitGraph({
         ctx.textAlign = 'center'
         if (tickPx > 72) {
           ctx.font = `10px 'IBM Plex Mono', monospace`
-          ctx.fillStyle = forPrint ? '#333333' : '#5c6375'
+          ctx.fillStyle = forPrint ? '#333333' : '#9aa3b2'
           ctx.fillText(`${monthStr} ${yearStr}`, x, canvasH - 12)
         } else {
           ctx.font = `10px 'IBM Plex Mono', monospace`
-          ctx.fillStyle = forPrint ? '#333333' : '#5c6375'
+          ctx.fillStyle = forPrint ? '#333333' : '#9aa3b2'
           ctx.fillText(monthStr, x, canvasH - 22)
           ctx.font = `8px 'IBM Plex Mono', monospace`
-          ctx.fillStyle = forPrint ? '#444444' : '#4a5268'
+          ctx.fillStyle = forPrint ? '#333333' : '#9aa3b2'
           ctx.fillText(yearStr, x, canvasH - 10)
         }
       }
@@ -548,7 +548,7 @@ export default function CommitGraph({
               `<span style="font-size:9px;padding:2px 7px;border-radius:10px;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-border)">${t}</span>`,
           )
           .join('')
-        html = `<div style="color:${col};font-weight:600;font-size:9px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px">${s.severity} · ${s.date}</div>
+        html = `<div style="color:${col};font-weight:600;font-size:9px;letter-spacing:.02em;margin-bottom:4px">${formatSeverity(s.severity)} · ${s.date}</div>
               <div style="color:var(--t);font-size:11px;line-height:1.5;margin-bottom:5px">${s.description}</div>
               <div style="color:var(--t3);font-size:10px">by <strong style="color:var(--t2)">${s.loggedBy || ''}</strong>${
           m

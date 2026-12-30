@@ -15,7 +15,19 @@ export function monthsAgo(months, now = new Date()) {
   return isoDate(d)
 }
 
+/** Calendar date N days after an ISO date. */
+export function daysAfter(isoDateStr, days) {
+  const [year, month, day] = String(isoDateStr).split('-').map(Number)
+  return isoDate(new Date(year, month - 1, day + days))
+}
+
 export function buildDemoData(now = new Date()) {
+  const lisinoprilStart = monthsAgo(16, now)
+  const metforminStart = monthsAgo(14, now)
+  const atorvastatinStart = monthsAgo(11, now)
+  const sertralineStart = monthsAgo(7, now)
+  const amlodipineStart = monthsAgo(3, now)
+
   const medications = [
     {
       id: 1,
@@ -23,7 +35,7 @@ export function buildDemoData(now = new Date()) {
       genericName: 'Lisinopril',
       dose: '10mg',
       times: 'AM',
-      startDate: monthsAgo(16, now),
+      startDate: lisinoprilStart,
       endDate: '',
       reason: 'Blood pressure',
       prescribedBy: '',
@@ -41,7 +53,7 @@ export function buildDemoData(now = new Date()) {
       genericName: 'Metformin',
       dose: '500mg',
       times: 'AM + PM',
-      startDate: monthsAgo(14, now),
+      startDate: metforminStart,
       endDate: '',
       reason: 'Type 2 diabetes',
       prescribedBy: '',
@@ -59,7 +71,7 @@ export function buildDemoData(now = new Date()) {
       genericName: 'Atorvastatin',
       dose: '20mg',
       times: 'PM',
-      startDate: monthsAgo(11, now),
+      startDate: atorvastatinStart,
       endDate: '',
       reason: 'Cholesterol',
       prescribedBy: '',
@@ -77,7 +89,7 @@ export function buildDemoData(now = new Date()) {
       genericName: 'Sertraline',
       dose: '50mg',
       times: 'AM',
-      startDate: monthsAgo(7, now),
+      startDate: sertralineStart,
       endDate: '',
       reason: 'Depression',
       prescribedBy: '',
@@ -95,7 +107,7 @@ export function buildDemoData(now = new Date()) {
       genericName: 'Amlodipine',
       dose: '5mg',
       times: 'AM',
-      startDate: monthsAgo(3, now),
+      startDate: amlodipineStart,
       endDate: '',
       reason: 'Blood pressure',
       prescribedBy: '',
@@ -114,7 +126,7 @@ export function buildDemoData(now = new Date()) {
       id: 101,
       description: 'Dry cough, worse at night',
       severity: 'mild',
-      date: monthsAgo(15, now),
+      date: daysAfter(lisinoprilStart, 21),
       time: '',
       medicationId: 1,
       medicationName: 'Lisinopril',
@@ -126,7 +138,7 @@ export function buildDemoData(now = new Date()) {
       id: 102,
       description: 'Upset stomach after breakfast',
       severity: 'mild',
-      date: monthsAgo(13, now),
+      date: daysAfter(metforminStart, 4),
       time: '',
       medicationId: 2,
       medicationName: 'Metformin',
@@ -138,7 +150,7 @@ export function buildDemoData(now = new Date()) {
       id: 103,
       description: 'Trouble falling asleep',
       severity: 'moderate',
-      date: monthsAgo(6, now),
+      date: daysAfter(sertralineStart, 9),
       time: '',
       medicationId: 4,
       medicationName: 'Sertraline',
@@ -150,7 +162,7 @@ export function buildDemoData(now = new Date()) {
       id: 104,
       description: 'Swollen ankles by evening',
       severity: 'moderate',
-      date: monthsAgo(2, now),
+      date: daysAfter(amlodipineStart, 35),
       time: '',
       medicationId: 5,
       medicationName: 'Amlodipine',

@@ -35,7 +35,6 @@ export default function Header({
         <div>
           <div className="app-header__title">MedTrack</div>
           <div className="app-header__subtitle">Family portal</div>
-          {demo ? <div className="demo-label">Demo · fictional patient</div> : null}
         </div>
       </div>
 
@@ -63,6 +62,7 @@ export default function Header({
             </button>
           )}
         </div>
+        {demo ? <span className="demo-label">Demo · fictional patient</span> : null}
 
         <button type="button" className="btn btn--primary" onClick={onAddMed} aria-label="Add medication">
           <span className="btn-label--long">+ Medication</span>

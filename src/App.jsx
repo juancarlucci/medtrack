@@ -9,7 +9,7 @@ import Toast from './components/Toast.jsx'
 import { fetchData, hasSavedData, saveData } from './lib/api.js'
 import { buildDemoData } from './lib/demoData.js'
 import { SEVERITY_COLORS, UNCORRELATED_LANE } from './lib/graph.js'
-import { formatSymptomWhen } from './lib/format.js'
+import { formatSeverity, formatSymptomWhen } from './lib/format.js'
 
 export default function App() {
   const [tab, setTab] = useState('dashboard')
@@ -258,19 +258,19 @@ export default function App() {
                   <div className="legend" aria-label="Symptom severity legend">
                     <span className="legend__item">
                       <span className="legend__dot" style={{ background: SEVERITY_COLORS.mild }} />
-                      mild (L)
+                      Mild (1)
                     </span>
                     <span className="legend__item">
                       <span className="legend__dot" style={{ background: SEVERITY_COLORS.moderate }} />
-                      moderate (M)
+                      Moderate (2)
                     </span>
                     <span className="legend__item">
                       <span className="legend__dot" style={{ background: SEVERITY_COLORS.severe }} />
-                      severe (S)
+                      Severe (3)
                     </span>
                     <span className="legend__item">
                       <span className="legend__diamond" style={{ borderColor: UNCORRELATED_LANE }} />
-                      unlinked ◇
+                      unlinked
                     </span>
                   </div>
                 </div>
@@ -301,7 +301,7 @@ export default function App() {
                         <li key={s.id} className="print-obs__item">
                           <div className="print-obs__head">
                             <span className="print-obs__date">{formatSymptomWhen(s.date, s.time)}</span>
-                            <span className={`print-obs__sev print-obs__sev--${s.severity}`}>{s.severity}</span>
+                            <span className={`print-obs__sev print-obs__sev--${s.severity}`}>{formatSeverity(s.severity)}</span>
                           </div>
                           <div className="print-obs__desc">{s.description}</div>
                           <div className="print-obs__meta">
@@ -361,7 +361,7 @@ export default function App() {
                                 border: `1px solid ${col}44`,
                               }}
                             >
-                              {s.severity}
+                              {formatSeverity(s.severity)}
                             </span>
                             {med ? (
                               <span style={{ color: 'var(--t2)' }}>

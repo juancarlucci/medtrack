@@ -17,4 +17,12 @@ export function formatSymptomWhen(dateStr, timeStr) {
   return timePart ? `${dayPart} · ${timePart}` : dayPart
 }
 
-export const SEVERITY_LETTER = { mild: 'L', moderate: 'M', severe: 'S' }
+export const SEVERITY_LEVEL = { mild: '1', moderate: '2', severe: '3' }
+export const SEVERITY_LETTER = SEVERITY_LEVEL
+
+export function formatSeverity(severity) {
+  const name = { mild: 'Mild', moderate: 'Moderate', severe: 'Severe' }[severity]
+  const level = SEVERITY_LEVEL[severity]
+  if (!name || !level) return severity || ''
+  return `${name} (${level})`
+}

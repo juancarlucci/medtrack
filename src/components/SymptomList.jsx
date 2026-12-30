@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react'
 import { SEVERITY_COLORS, UNCORRELATED_LANE } from '../lib/graph.js'
-import { formatSymptomWhen } from '../lib/format.js'
+import { formatSeverity, formatSymptomWhen } from '../lib/format.js'
 
 export default function SymptomList({ symptoms, medications, onEdit, onAdd }) {
   const [q, setQ] = useState('')
@@ -64,9 +64,9 @@ export default function SymptomList({ symptoms, medications, onEdit, onAdd }) {
         />
         <select style={fi} value={sev} onChange={e => setSev(e.target.value)} aria-label="Filter by severity">
           <option value="all">All severities</option>
-          <option value="mild">Mild</option>
-          <option value="moderate">Moderate</option>
-          <option value="severe">Severe</option>
+          <option value="mild">Mild (1)</option>
+          <option value="moderate">Moderate (2)</option>
+          <option value="severe">Severe (3)</option>
         </select>
         <select style={fi} value={medId} onChange={e => setMedId(e.target.value)} aria-label="Filter by medication">
           <option value="all">All medications</option>
@@ -87,7 +87,7 @@ export default function SymptomList({ symptoms, medications, onEdit, onAdd }) {
         sorted.map(s => {
           const med = medications.find(m => m.id == s.medicationId)
           const col = SEVERITY_COLORS[s.severity] || 'var(--t3)'
-          const letter = { mild: 'L', moderate: 'M', severe: 'S' }[s.severity] || '?'
+          const severityLabel = formatSeverity(s.severity)
           return (
             <div
               key={s.id}
@@ -133,11 +133,10 @@ export default function SymptomList({ symptoms, medications, onEdit, onAdd }) {
                       background: `${col}22`,
                       color: col,
                       border: `1px solid ${col}44`,
-                      textTransform: 'uppercase',
                     }}
-                    title={s.severity}
+                    title={severityLabel}
                   >
-                    {letter} · {s.severity}
+                    {severityLabel}
                   </span>
                   {s.loggedBy?.trim() ? (
                     <span style={{ fontSize: 10, color: 'var(--t3)' }}>

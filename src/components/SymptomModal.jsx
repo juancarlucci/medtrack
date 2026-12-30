@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import Modal from './Modal.jsx'
+import { formatSeverity } from '../lib/format.js'
 
 const QTAG = [
   'fatigue',
@@ -207,11 +208,11 @@ export default function SymptomModal({ open, onClose, onSave, onDelete, initial,
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
           <label style={lbl}>Severity</label>
-          <div style={{ display: 'flex', gap: 8 }}>
+          <div className="sev-choices">
             {SEV_ORDER.map(s => {
               const col = SEV_COLOR[s]
               const active = form.severity === s
-              const letter = { mild: 'L', moderate: 'M', severe: 'S' }[s]
+              const label = formatSeverity(s)
               return (
                 <button
                   key={s}
@@ -230,8 +231,7 @@ export default function SymptomModal({ open, onClose, onSave, onDelete, initial,
                     color: active ? col : 'var(--t3)',
                   }}
                 >
-                  <span style={{ fontWeight: 700, marginRight: 4 }}>{letter}</span>
-                  {s.charAt(0).toUpperCase() + s.slice(1)}
+                  {label}
                 </button>
               )
             })}
