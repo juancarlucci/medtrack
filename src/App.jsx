@@ -197,6 +197,13 @@ export default function App() {
           Entries are saved only in this browser. Medication names you look up are sent to openFDA.
         </p>
         {tab === 'dashboard' && (
+          <p className="safety-note">
+            MedTrack helps you record what you notice. Timing alone doesn&apos;t prove that a medication
+            caused a symptom. Don&apos;t stop or change a medication without talking to a doctor or
+            pharmacist. In an emergency, call your local emergency number.
+          </p>
+        )}
+        {tab === 'dashboard' && (
           <>
             <div className="stats-grid stats-grid--3">
               {stats.map(s => (
@@ -215,13 +222,20 @@ export default function App() {
               <div className="print-only print-timeline-banner" aria-hidden="true">
                 <div className="print-timeline-banner__title">MedTrack — Medication timeline</div>
                 <div className="print-timeline-banner__meta">
-                  Patient: {patient || '—'} · Printed{' '}
+                  Patient: {patient || '—'}
+                  {demo ? ' · Demo · fictional patient' : ''}
+                  {' · '}Printed{' '}
                   {new Date().toLocaleDateString('en-US', {
                     month: 'short',
                     day: 'numeric',
                     year: 'numeric',
                   })}
                 </div>
+                <p className="print-safety-note">
+                  MedTrack helps you record what you notice. Timing alone doesn&apos;t prove that a medication
+                  caused a symptom. Don&apos;t stop or change a medication without talking to a doctor or
+                  pharmacist. In an emergency, call your local emergency number.
+                </p>
               </div>
               <div className="card-hd">
                 <div>

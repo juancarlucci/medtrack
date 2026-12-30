@@ -53,7 +53,9 @@ export default function MedsTable({ medications, onEdit }) {
           <span style={{ flexShrink: 0 }}>⚠</span>
           <span style={{ flex: 1 }}>
             <strong>Side-effect overlap detected.</strong> One or more medications list fatigue and/or
-            confusion. Cross-reference with the timeline to identify onset timing.
+            confusion. Compare with the timeline to see whether symptoms started after a medication
+            change or around the same time. This compares listed side effects only. It does not check
+            for drug interactions. A pharmacist can do that for you.
           </span>
           <button
             type="button"
@@ -77,7 +79,7 @@ export default function MedsTable({ medications, onEdit }) {
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ borderBottom: '1px solid var(--b)' }}>
-              {['Medication', 'Dose', 'Time', 'Reason', 'May cause', 'Notes'].map(h => (
+              {['Medication', 'Dose', 'Time', 'Reason', 'Listed side effects', 'Notes'].map(h => (
                 <th
                   key={h}
                   style={{
