@@ -1,0 +1,18 @@
+{
+  "results": [
+    {
+      "openfda": {
+        "brand_name": ["WELCHOL"],
+        "generic_name": ["COLESEVELAM HYDROCHLORIDE"],
+        "substance_name": ["COLESEVELAM HYDROCHLORIDE"],
+        "pharm_class_epc": ["Bile Acid Sequestrant [EPC]"]
+      },
+      "indications_and_usage": [
+        "WELCHOL is indicated as an adjunct. Some patients also take olmesartan for blood pressure."
+      ],
+      "adverse_reactions": [
+        "The most common adverse reaction is constipation. This label mentions olmesartan only as a concomitant medicine."
+      ]
+    }
+  ]
+}
